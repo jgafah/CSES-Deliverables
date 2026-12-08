@@ -38,9 +38,10 @@ pub fn seen_array(nums: &[u32], n: u32) -> u32 {
 /// Approach 3: Gauss: 1 + 2 + ... + n = n(n+1)/2, subtract what we actually got.
 /// O(n) time, O(1) extra space.
 pub fn sum_formula(nums: &[u32], n: u32) -> u32 {
+    let n = n as u64; // n(n+1)/2 is ~2*10^10 for n = 2*10^5, too big for u32
     let expected = n * (n + 1) / 2;
-    let actual: u32 = nums.iter().sum();
-    expected - actual
+    let actual: u64 = nums.iter().map(|&x| x as u64).sum();
+    (expected - actual) as u32
 }
 
 /// Approach 4: XOR everything from 1..=n with everything in the list.
