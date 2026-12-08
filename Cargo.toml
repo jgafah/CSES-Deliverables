@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["missing_number"]
+
+[profile.bench]
+debug = true
