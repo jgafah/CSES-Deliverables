@@ -1,4 +1,4 @@
-use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion};
+use criterion::{black_box, criterion_group, criterion_main, BatchSize, BenchmarkId, Criterion};
 use missing_number::*;
 
 fn bench(c: &mut Criterion) {
@@ -17,9 +17,14 @@ fn bench(c: &mut Criterion) {
     cases.push((format!("sorted/{n}"), n, sorted));
 
     for (name, n, input) in &cases {
+        // sort_scan sorts in place, so every iteration needs a fresh unsorted copy.
+        // iter_batched makes the copy outside of the timed part.
         group.bench_with_input(BenchmarkId::new("sort_scan", name), input, |b, input| {
-            let mut v = input.clone();
-            b.iter(|| sort_scan(black_box(&mut v), black_box(*n)))
+            b.iter_batched(
+                || input.clone(),
+                |mut v| sort_scan(&mut v, black_box(*n)),
+                BatchSize::LargeInput,
+            )
         });
         group.bench_with_input(BenchmarkId::new("seen_array", name), input, |b, input| {
             b.iter(|| seen_array(black_box(input), black_box(*n)))
