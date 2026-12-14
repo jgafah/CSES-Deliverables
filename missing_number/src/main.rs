@@ -1,5 +1,5 @@
 // Solution as submitted to CSES: reads stdin, prints the answer.
-// Uses the sum formula.
+// Uses the sum formula (fastest in the benchmarks, see README.md).
 use std::io::{self, Read};
 
 fn main() {

@@ -47,10 +47,12 @@ pub fn sum_formula(nums: &[u32], n: u32) -> u32 {
 /// Approach 4: XOR everything from 1..=n with everything in the list.
 /// Every number that appears twice cancels out (a ^ a = 0), the missing one is left.
 ///
-/// O(n) time, O(1) extra space.
+/// O(n) time, O(1) extra space, and it can never overflow.
 pub fn xor_trick(nums: &[u32], n: u32) -> u32 {
     let mut acc = 0;
-    for v in 1..=n {
+    // 1..n + 1 instead of 1..=n: the inclusive range has an extra end check
+    // that stops the compiler from using SIMD here (was ~6x slower, see README)
+    for v in 1..n + 1 {
         acc ^= v;
     }
     for &x in nums {
