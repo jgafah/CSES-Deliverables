@@ -27,8 +27,13 @@ fn is_good(mut x: u64) -> bool {
     true
 }
 
+/// a - 1 doesn't exist for a = 0 (u64 can't go negative), and f(-1) would be 0
 fn range(a: u64, b: u64, f: impl Fn(u64) -> u64) -> u64 {
-    f(b) - f(a - 1)
+    if a == 0 {
+        f(b)
+    } else {
+        f(b) - f(a - 1)
+    }
 }
 
 /// Approach 2: digit DP with memoization.
@@ -126,6 +131,15 @@ mod tests {
         assert_eq!(brute_force(123, 321), 171);
         assert_eq!(digit_dp(123, 321), 171);
         assert_eq!(direct(123, 321), 171);
+    }
+
+    #[test]
+    fn starting_at_zero() {
+        for (a, b, want) in [(0, 0, 1), (0, 9, 10), (0, 10, 11), (0, 11, 11), (0, 100, 91)] {
+            assert_eq!(brute_force(a, b), want, "{a} {b}");
+            assert_eq!(digit_dp(a, b), want, "{a} {b}");
+            assert_eq!(direct(a, b), want, "{a} {b}");
+        }
     }
 
     #[test]
