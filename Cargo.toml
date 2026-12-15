@@ -4,6 +4,7 @@ members = [
     "missing_number",
     "weird_algorithm",
     "bit_strings",
+    "two_sets",
 ]
 
 [profile.bench]
