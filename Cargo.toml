@@ -5,6 +5,7 @@ members = [
     "weird_algorithm",
     "bit_strings",
     "two_sets",
+    "palindrome_reorder",
 ]
 
 [profile.bench]
