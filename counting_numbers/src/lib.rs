@@ -84,6 +84,8 @@ fn go(pos: usize, prev: usize, tight: bool, digits: &[u8], memo: &mut [[u64; 11]
 ///  - k-digit numbers below N: walk N's digits; at position i, every digit x
 ///    smaller than N's digit (and not equal to the previous one) can be
 ///    followed by anything good, that's 9^(k-1-i) numbers.
+///    If N itself has two equal neighbours we stop there, nothing after it
+///    can match N's prefix anymore.
 ///  - N itself, if it is good.
 ///
 /// O(digits * 10) per bound, ~200 steps, no memory besides the digits.
@@ -114,12 +116,11 @@ fn count_direct(n: u64) -> u64 {
             }
             total += pow9[k - 1 - i];
         }
+        if i > 0 && digits[i] == digits[i - 1] {
+            return total; // n's prefix already has equal neighbours
+        }
     }
-    if digits.windows(2).any(|w| w[0] == w[1]) {
-        total
-    } else {
-        total + 1 // n itself is good
-    }
+    total + 1 // n itself is good
 }
 
 #[cfg(test)]
