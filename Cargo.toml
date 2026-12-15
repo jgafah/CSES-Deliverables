@@ -6,6 +6,7 @@ members = [
     "bit_strings",
     "two_sets",
     "palindrome_reorder",
+    "creating_strings",
 ]
 
 [profile.bench]
