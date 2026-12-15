@@ -9,6 +9,7 @@ members = [
     "creating_strings",
     "tower_of_hanoi",
     "sum_of_two_values",
+    "string_reorder",
 ]
 
 [profile.bench]
