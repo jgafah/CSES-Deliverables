@@ -76,7 +76,7 @@ pub fn greedy_direct(n: u32) -> Split {
 pub fn pattern(n: u32) -> Split {
     let start = match n % 4 {
         0 => 1,
-        3 => 3,
+        3 => 4,
         _ => return None,
     };
     let mut a = Vec::with_capacity(n as usize / 2 + 2);
