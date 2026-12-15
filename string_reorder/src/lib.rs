@@ -33,7 +33,7 @@ pub fn greedy_check(s: &[u8]) -> Option<Vec<u8>> {
                 continue;
             }
             cnt[c] -= 1;
-            if *cnt.iter().max().unwrap() <= left / 2 {
+            if *cnt.iter().max().unwrap() <= left.div_ceil(2) {
                 chosen = Some(c);
                 break;
             }
