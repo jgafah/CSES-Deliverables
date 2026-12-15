@@ -42,9 +42,8 @@ fn build(count: &[usize; 26], n: usize) -> Option<Vec<u8>> {
     }
     let mut out = Vec::with_capacity(n);
     for (i, &k) in count.iter().enumerate() {
-        if k % 2 == 1 {
-            continue; // the odd letter goes in the middle
-        }
+        // k / 2 copies on the left. For the odd letter this is (k-1)/2,
+        // the one copy left over goes in the middle.
         for _ in 0..k / 2 {
             out.push(b'A' + i as u8);
         }
@@ -157,7 +156,7 @@ mod tests {
         check(b"AB", false);
         check(b"AAB", true);
         check(b"ABC", false);
-        check(b"AAA", true);
+        check(b"AAA", true); // odd letter appears 3 times, not just once
         check(b"AAABB", true);
         check(b"AAABBB", false);
         check(b"ZZZZZZZZZZZZZZZZZZZZZZZZZZZ", true);
