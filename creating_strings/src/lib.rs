@@ -5,25 +5,27 @@
 //! the input (n <= 8), in alphabetical order.
 //! Letters can repeat, so "aab" only has 3 answers (aab, aba, baa), not 3! = 6.
 
+use std::collections::BTreeSet;
+
 /// Approach 1: generate all n! orderings with recursion (swapping letters
-/// into place), then sort them.
+/// into place), and throw them into a BTreeSet. The set removes the
+/// duplicates and keeps them sorted.
 /// O(n! * n log(n!)) time, every one of the n! strings is its own heap allocation.
 pub fn recursive_set(s: &str) -> Vec<String> {
     let mut chars: Vec<u8> = s.bytes().collect();
-    let mut all = Vec::new();
-    permute(&mut chars, 0, &mut all);
-    all.sort();
-    all
+    let mut set = BTreeSet::new();
+    permute(&mut chars, 0, &mut set);
+    set.into_iter().collect()
 }
 
-fn permute(chars: &mut Vec<u8>, k: usize, all: &mut Vec<String>) {
+fn permute(chars: &mut Vec<u8>, k: usize, set: &mut BTreeSet<String>) {
     if k == chars.len() {
-        all.push(String::from_utf8(chars.clone()).unwrap());
+        set.insert(String::from_utf8(chars.clone()).unwrap());
         return;
     }
     for i in k..chars.len() {
         chars.swap(k, i);
-        permute(chars, k + 1, all);
+        permute(chars, k + 1, set);
         chars.swap(k, i);
     }
 }
