@@ -5,10 +5,11 @@ fn bench(c: &mut Criterion) {
     let mut group = c.benchmark_group("weird_algorithm");
 
     // (name, n): short sequence, a classic one, the longest under 10^6,
-    // and the CSES max
+    // one that goes above u32::MAX, and the CSES max
     let cases = [
-        ("n=3 (8 values)", 3u32),
+        ("n=3 (8 values)", 3u64),
         ("n=27 (112 values)", 27),
+        ("n=159487 (u64 peak)", 159_487),
         ("n=837799 (525 values)", 837_799),
         ("n=1000000 (153 values)", 1_000_000),
     ];

@@ -7,8 +7,9 @@
 //! The math is the same in every version, what changes is how the output
 //! string is built (see README.md).
 
-/// The sequence itself.
-pub fn sequence(mut n: u32) -> Vec<u32> {
+/// The sequence itself. Values go way above n: starting at 159487 the
+/// sequence reaches 17 202 377 752, so this has to be u64.
+pub fn sequence(mut n: u64) -> Vec<u64> {
     let mut out = vec![n];
     while n != 1 {
         if n.is_multiple_of(2) {
@@ -24,7 +25,7 @@ pub fn sequence(mut n: u32) -> Vec<u32> {
 /// Approach 1: build the Vec, turn every number into its own String,
 /// then join them with spaces.
 /// One heap allocation per number + the Vec + the final String.
-pub fn collect_join(n: u32) -> String {
+pub fn collect_join(n: u64) -> String {
     sequence(n)
         .iter()
         .map(|x| x.to_string())
@@ -35,7 +36,7 @@ pub fn collect_join(n: u32) -> String {
 /// Approach 2: one String, append each number with write!.
 /// No Vec and no String per number, but every number goes through
 /// Rust's formatting machinery (fmt::Display).
-pub fn write_fmt(mut n: u32) -> String {
+pub fn write_fmt(mut n: u64) -> String {
     use std::fmt::Write;
     let mut s = String::new();
     write!(s, "{n}").unwrap();
@@ -53,7 +54,7 @@ pub fn write_fmt(mut n: u32) -> String {
 /// Approach 3: one byte buffer and write the digits ourselves.
 /// Digits come out backwards (n % 10 is the last digit) so we fill a small
 /// stack array from the end and copy it over.
-pub fn manual_digits(mut n: u32) -> String {
+pub fn manual_digits(mut n: u64) -> String {
     let mut buf: Vec<u8> = Vec::with_capacity(4096);
     push_num(&mut buf, n);
     while n != 1 {
@@ -69,8 +70,8 @@ pub fn manual_digits(mut n: u32) -> String {
     String::from_utf8(buf).unwrap()
 }
 
-fn push_num(buf: &mut Vec<u8>, mut x: u32) {
-    let mut tmp = [0u8; 10]; // u32::MAX has 10 digits
+fn push_num(buf: &mut Vec<u8>, mut x: u64) {
+    let mut tmp = [0u8; 20]; // u64::MAX has 20 digits
     let mut i = tmp.len();
     loop {
         i -= 1;
@@ -87,7 +88,7 @@ fn push_num(buf: &mut Vec<u8>, mut x: u32) {
 mod tests {
     use super::*;
 
-    fn all(n: u32) -> [String; 3] {
+    fn all(n: u64) -> [String; 3] {
         [collect_join(n), write_fmt(n), manual_digits(n)]
     }
 
@@ -110,6 +111,16 @@ mod tests {
         for s in all(16) {
             assert_eq!(s, "16 8 4 2 1");
         }
+    }
+
+    #[test]
+    fn goes_above_u32() {
+        // 159487 is the smallest start <= 10^6 where the sequence passes u32::MAX
+        let seq = sequence(159_487);
+        let peak = *seq.iter().max().unwrap();
+        assert_eq!(peak, 17_202_377_752);
+        assert!(peak > u32::MAX as u64);
+        assert_eq!(*seq.last().unwrap(), 1);
     }
 
     #[test]
