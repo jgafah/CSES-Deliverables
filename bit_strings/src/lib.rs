@@ -35,17 +35,18 @@ pub fn linear_sub(n: u64) -> u64 {
 /// once per bit of n and multiply it in when the bit is 1.
 /// O(log n) time, O(1) space.
 pub fn fast_pow(mut n: u64) -> u64 {
-    let m = MOD as u32;
-    let mut base: u32 = 2;
-    let mut result: u32 = 1;
+    let mut base: u64 = 2;
+    let mut result: u64 = 1;
     while n > 0 {
         if n & 1 == 1 {
-            result = result * base % m;
+            // both factors are < MOD ~ 10^9, so the product is < 10^18,
+            // fits in u64 (max ~1.8 * 10^19) but not in u32
+            result = result * base % MOD;
         }
-        base = base * base % m;
+        base = base * base % MOD;
         n >>= 1;
     }
-    result as u64
+    result
 }
 
 #[cfg(test)]
