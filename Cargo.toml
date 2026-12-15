@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "missing_number",
     "weird_algorithm",
+    "bit_strings",
 ]
 
 [profile.bench]
