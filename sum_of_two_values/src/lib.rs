@@ -43,17 +43,18 @@ pub fn two_pointers(a: &[u32], x: u32) -> Option<(usize, usize)> {
 }
 
 /// Approach 3: one pass with a HashMap from value to position.
-/// For each a[i], store it in the map and check if x - a[i] is in there.
+/// For each a[i], check if x - a[i] was already seen at an earlier position.
+/// Look it up BEFORE inserting a[i], otherwise a[i] can pair with itself.
 /// O(n) expected time, O(n) extra space for the map.
 pub fn hash_map(a: &[u32], x: u32) -> Option<(usize, usize)> {
     let mut seen: HashMap<u32, usize> = HashMap::with_capacity(a.len());
     for (i, &v) in a.iter().enumerate() {
-        seen.insert(v, i + 1);
         if v < x {
             if let Some(&j) = seen.get(&(x - v)) {
-                return Some((j.min(i + 1), j.max(i + 1)));
+                return Some((j, i + 1));
             }
         }
+        seen.insert(v, i + 1);
     }
     None
 }
