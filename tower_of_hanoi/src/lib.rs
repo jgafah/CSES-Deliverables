@@ -30,12 +30,14 @@ fn rec(n: u32, from: u8, to: u8, via: u8, moves: &mut Vec<Move>) {
 /// and no state. For move m (1-based), with stacks numbered 0, 1, 2:
 ///   from = (m & (m - 1)) % 3
 ///   to   = ((m | (m - 1)) + 1) % 3
+/// This moves the tower to stack 2 when n is odd but to stack 1 when n is
+/// even, so for even n we swap the names of stacks 1 and 2.
 /// O(2^n) time, O(1) extra space.
 pub fn bit_trick(n: u32) -> Vec<Move> {
     let total: u64 = (1u64 << n) - 1;
     let mut moves = Vec::with_capacity(total as usize);
     // label[k] = CSES stack number for formula stack k
-    let label: [u8; 3] = [1, 2, 3];
+    let label: [u8; 3] = if n % 2 == 1 { [1, 2, 3] } else { [1, 3, 2] };
     for m in 1..=total {
         let from = (m & (m - 1)) % 3;
         let to = ((m | (m - 1)) + 1) % 3;
